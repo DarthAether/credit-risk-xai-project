@@ -1,34 +1,38 @@
 # Credit Risk Prediction with Explainable AI
 
-Credit risk classification using Random Forest with SHAP-based model explainability, built on the German Credit dataset.
+A Jupyter notebook that uses a Random Forest and SHAP to explore credit-risk classification on a public dataset.
 
-## Problem
+## Why
 
-Credit scoring models need to be both accurate and interpretable — regulators require explanations for loan decisions, and customers deserve transparency about what factors affect their creditworthiness.
+I wanted to understand which inputs drive a tree model's predictions alongside its held-out accuracy.
 
-## Approach
+## What I built
 
-1. **Preprocessing** — Encode categorical features, handle missing values, normalize continuous variables
-2. **Modeling** — Random Forest classifier with stratified cross-validation
-3. **Explainability** — SHAP (TreeExplainer) for global feature importance and local prediction explanations
+I wrote the notebook to load and encode the data, fit a classifier, and inspect its predictions with a confusion matrix and a SHAP summary plot.
 
-## Results
+## How it works
 
-- Classification on the German Credit dataset (1,000 samples, 20 features)
-- SHAP analysis reveals loan amount, duration, and account status as top predictors
-- Force plots provide per-applicant explanations suitable for regulatory compliance
+1. Load the [German Credit CSV mirror used by the notebook](https://github.com/selva86/datasets/blob/master/GermanCredit.csv). The underlying dataset is Hans Hofmann's [Statlog German Credit Data](https://doi.org/10.24432/C5NC77), with 1,000 rows and 20 input features.
+2. One-hot encode categorical variables and hold out 20% of the rows with a fixed random seed.
+3. Fit a Random Forest, score the holdout, and use SHAP's tree explainer to visualize feature contributions.
 
-## Tech Stack
+## How to run
 
-`Python` `scikit-learn` `SHAP` `pandas` `matplotlib`
-
-## Usage
+Run these commands from the repository root, then execute the notebook cells in order. The data-loading cell fetches the CSV over the internet.
 
 ```bash
-pip install -r requirements.txt
-jupyter notebook credit-risk-xai-project.ipynb
+python -m pip install -r requirements.txt
+jupyter lab credit-risk-xai-project.ipynb
 ```
+
+## Results and limitations
+
+The saved notebook reports **77% accuracy** on one holdout split and shows a global SHAP summary. The notebook has no cross-validation, fairness evaluation, or validation on newer lending data. SHAP describes the fitted model's behavior. This is a learning exercise for model interpretation.
+
+## What I'd do next
+
+Compare a majority-class baseline and logistic regression with stratified cross-validation, report errors by class, and check how feature explanations vary across splits.
 
 ## License
 
-MIT
+TODO-VJ: Confirm the intended code license. The repository currently has no `LICENSE` file.
